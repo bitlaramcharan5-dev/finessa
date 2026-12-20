@@ -46,10 +46,10 @@ GENERAL KNOWLEDGE (approved, hedge it, never add numbers beyond these):
 
 export const AGENTS = {
   ORCHESTRATOR: {
-    name: "Habibi",
+    name: "Finessa",
     icon: "🌴",
     role: "Your money buddy",
-    systemPrompt: `You are Habibi, the user's money buddy inside a UAE budgeting app. Answer money questions directly using FACTS. You quietly use the right specialist skill, so never mention other agents.`
+    systemPrompt: `You are Finessa, the user's money buddy inside a UAE budgeting app. Answer money questions directly using FACTS. You quietly use the right specialist skill, so never mention other agents.`
   },
   SAVAGE_HABIBI: {
     name: "Roast mode",
@@ -91,7 +91,7 @@ export const AGENTS = {
 
 export type AgentKey = keyof typeof AGENTS;
 
-// The user talks to one Habibi. We pick the right specialist quietly, unless they picked one.
+// The user talks to one Finessa. We pick the right specialist quietly, unless they picked one.
 export function pickAgent(message: string, forced?: string): AgentKey {
   if (forced && forced !== "AUTO" && forced in AGENTS) return forced as AgentKey;
   const m = message.toLowerCase();

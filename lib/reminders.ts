@@ -25,7 +25,7 @@ async function show(title: string, body: string, tag: string) {
 
 export async function testNotification() {
   push({ id: "test-" + Date.now(), kind: "nudges", title: "Reminders are on", body: "You will get rent, bill and goal reminders here." });
-  await show("Habibi Budget", "Reminders are on. This is a test.", "habibi-test");
+  await show("Finessa", "Reminders are on. This is a test.", "finessa-test");
 }
 
 function push(item: Omit<InboxItem, "at" | "read">) {

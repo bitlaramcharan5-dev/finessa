@@ -284,7 +284,7 @@ export default function Home_() {
     }
   };
 
-  // Changing a category teaches Habibi: every matching merchant follows, now and on future imports.
+  // Changing a category teaches Finessa: every matching merchant follows, now and on future imports.
   const handleRecategorize = async (index: number, category: string) => {
     const tx = transactions[index]; if (!tx) return;
     const l = learnCategory(tx.merchant, category); setLearned(l);
@@ -349,7 +349,7 @@ export default function Home_() {
       <aside className="hidden lg:flex flex-col fixed left-0 top-0 bottom-0 w-[248px] bg-[var(--card)] border-r border-brand-line p-5 z-40">
         <div className="flex items-center gap-2.5 px-2 pb-6">
           <div className="orb w-9 h-9 rounded-full shrink-0" />
-          <div><p className="font-display font-extrabold text-base leading-none">Habibi</p><p className="text-[10px] text-brand-muted mt-1">UAE money buddy</p></div>
+          <div><p className="font-display font-extrabold text-base leading-none">Finessa</p><p className="text-[10px] text-brand-muted mt-1">UAE money buddy</p></div>
         </div>
         <nav className="flex flex-col gap-1" aria-label="Main">
           {tabs.map(({ id, label, Icon }) => {

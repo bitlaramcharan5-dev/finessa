@@ -192,7 +192,7 @@ export function Tabs<T extends string>({ options, value, onChange, className = "
 type ToastItem = { id: number; text: string; open: boolean };
 let toastId = 0;
 export function toast(text: string) {
-  try { window.dispatchEvent(new CustomEvent("habibi-toast", { detail: text })); } catch {}
+  try { window.dispatchEvent(new CustomEvent("finessa-toast", { detail: text })); } catch {}
 }
 export function ToastHost() {
   const [items, setItems] = useState<ToastItem[]>([]);
@@ -206,8 +206,8 @@ export function ToastHost() {
       setTimeout(() => setItems(prev => prev.map(t => (t.id === id ? { ...t, open: false } : t))), 2400);
       setTimeout(() => setItems(prev => prev.filter(t => t.id !== id)), 2700);
     };
-    window.addEventListener("habibi-toast", on);
-    return () => window.removeEventListener("habibi-toast", on);
+    window.addEventListener("finessa-toast", on);
+    return () => window.removeEventListener("finessa-toast", on);
   }, []);
   return (
     <div className="t-toast-host" aria-live="polite">

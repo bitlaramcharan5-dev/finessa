@@ -43,9 +43,9 @@ export default function AuthView({ onDemo }: { onDemo: () => void }) {
     <div className="flex flex-col h-screen bg-brand-mint text-brand-ink items-center justify-center p-6 max-w-md mx-auto relative overflow-hidden">
       <div className="text-center space-y-3 fade-up relative">
         <div className="mx-auto w-20 h-20 rounded-full orb flex items-center justify-center">
-          <img src="/logo.png" alt="Habibi Budget" className="w-11 h-11 rounded-xl" />
+          <img src="/logo.png" alt="Finessa" className="w-11 h-11 rounded-xl" />
         </div>
-        <h1 className="font-display text-4xl font-bold tracking-tight text-brand-ink pt-2">Habibi Budget</h1>
+        <h1 className="font-display text-4xl font-bold tracking-tight text-brand-ink pt-2">Finessa</h1>
         <p className="text-xs text-brand-muted tracking-wide">Track spending. Get roasted. Build wealth. Yalla.</p>
       </div>
 

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Plus, Upload, Bell, Sparkles, CalendarClock, Target, TrendingDown, Wallet, ShieldCheck, AlertTriangle, ChevronRight, Check, Sun, Moon, Receipt} from "lucide-react";
-import { Profile, Tx, Bill, monthFacts, rentFacts, canAfford, extractAmount, nudges, upcoming, personaInfo, aed, fmt, CATEGORY_COLOR, isIncome, spendOf, habibiScore, monthLabel } from "@/lib/finance";
+import { Profile, Tx, Bill, monthFacts, rentFacts, canAfford, extractAmount, nudges, upcoming, personaInfo, aed, fmt, CATEGORY_COLOR, isIncome, spendOf, finessaScore, monthLabel } from "@/lib/finance";
 import { Goal } from "@/lib/extras";
 import { Progress, EmptyState, Ring, Digits } from "@/components/ui";
 import CategoryIcon, { GoalIcon } from "./CategoryIcon";
@@ -21,7 +21,7 @@ export default function DashboardView({ profile, transactions, bills, goals, unr
   const [res, setRes] = useState<ReturnType<typeof canAfford> | null>(null);
   const firstName = (profile.full_name || "there").split(" ")[0];
   const netFlow = f.income - f.spentTotal;
-  const score = habibiScore(profile, transactions, bills);
+  const score = finessaScore(profile, transactions, bills);
   const maxCat = Math.max(1, ...f.categories.map(c => Math.max(c.total, c.planned || 0)));
   const monthlySave = Math.max(0, f.safeLeft > 0 ? Math.round(f.safeLeft * 0.3) : 0);
 
@@ -198,7 +198,7 @@ export default function DashboardView({ profile, transactions, bills, goals, unr
       </div>
 
       <div className="flex items-center justify-between card p-4 fade-up">
-        <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-2xl bg-brand-foam flex items-center justify-center"><TrendingDown className="h-5 w-5 text-brand-mid" /></div><div><p className="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Habibi score</p><p className="font-display text-xl font-extrabold">{score}<span className="text-xs text-brand-muted">/100</span></p></div></div>
+        <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-2xl bg-brand-foam flex items-center justify-center"><TrendingDown className="h-5 w-5 text-brand-mid" /></div><div><p className="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Finessa score</p><p className="font-display text-xl font-extrabold">{score}<span className="text-xs text-brand-muted">/100</span></p></div></div>
         <p className="text-[11px] text-brand-muted max-w-[150px] text-right">Based on what is left after rent, and categories over plan.</p>
       </div>
     </div>

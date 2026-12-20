@@ -1,5 +1,5 @@
-/* Habibi x transitions.dev — motion layer.
-   Recipes from transitions.dev (free tier), tokens tuned to Habibi's
+/* Finessa x transitions.dev — motion layer.
+   Recipes from transitions.dev (free tier), tokens tuned to Finessa's
    blue-grotto accent and glass style. All motion collapses under
    prefers-reduced-motion (the global guard in globals.css covers these too). */
 
@@ -240,7 +240,7 @@
 
 /* ---------- Confetti burst (goal reached) ----------
    transitions.dev keeps its physics confetti for Pro; this is our own
-   lightweight burst in the same spirit, in Habibi colors. */
+   lightweight burst in the same spirit, in Finessa colors. */
 .t-confetti { position: absolute; inset: 0; overflow: visible; pointer-events: none; z-index: 30; }
 .t-confetti i {
   position: absolute; left: 50%; top: 40%;

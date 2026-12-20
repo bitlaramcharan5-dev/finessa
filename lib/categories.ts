@@ -1,4 +1,4 @@
-// Categorisation is the heart of Habibi Budget. Order of trust:
+// Categorisation is the heart of Finessa. Order of trust:
 // 1) categories the user corrected before (learned), 2) merchant and keyword rules built for the UAE,
 // 3) the category the parser suggested, 4) Other.
 

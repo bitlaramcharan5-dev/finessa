@@ -436,7 +436,7 @@ export function upcoming(p: Profile, bills: Bill[], today = todayISO(), withinDa
   return out.sort((a, b) => a.days - b.days);
 }
 
-export function habibiScore(p: Profile, txs: Tx[], bills: Bill[] = []): number {
+export function finessaScore(p: Profile, txs: Tx[], bills: Bill[] = []): number {
   const f = monthFacts(p, txs, bills);
   if (!f.hasData || f.income <= 0) return 75;
   let s = 60 + Math.min(30, Math.round(f.savingsRate * 100));

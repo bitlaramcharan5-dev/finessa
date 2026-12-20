@@ -27,10 +27,10 @@ export const AGENT_ICON: Record<string, any> = {
 };
 
 export const TOUR_STEPS: { title: string; body: string }[] = [
-  { title: "Welcome to Habibi Budget", body: "A money app built for life in the UAE. Everything is in AED, and every number is worked out by the app, so it always adds up." },
+  { title: "Welcome to Finessa", body: "A money app built for life in the UAE. Everything is in AED, and every number is worked out by the app, so it always adds up." },
   { title: "Home: what is left", body: "See what is left to spend after rent, your categories against plan, bills coming up and your goals." },
-  { title: "Chat: ask Habibi", body: "Ask anything: can I afford this, where did my money go, when is rent due. The same answer shows up everywhere." },
-  { title: "Ledger: add your spending", body: "Upload a statement (PDF, CSV or Excel) or paste a bank SMS. Everything is sorted into categories, and you can change any of them. Habibi remembers your corrections." },
+  { title: "Chat: ask Finessa", body: "Ask anything: can I afford this, where did my money go, when is rent due. The same answer shows up everywhere." },
+  { title: "Ledger: add your spending", body: "Upload a statement (PDF, CSV or Excel) or paste a bank SMS. Everything is sorted into categories, and you can change any of them. Finessa remembers your corrections." },
   { title: "Goals: bills and savings", body: "Add bills and subscriptions for reminders, and set goals with progress bars." },
   { title: "Profile: reminders", body: "Choose which reminders you want: rent cheques, bills, subscriptions, goals and nudges." }
 ];
@@ -67,7 +67,7 @@ export default function ProfileView({ profile, email, demoMode, onSignOut, onOpe
   const [f, setF] = useState<any>({});
   const info = personaInfo(profile);
   const rent = rentFacts(profile);
-  const name = profile.full_name || "Habibi";
+  const name = profile.full_name || "Finessa";
 
   useEffect(() => { setPerm(notificationSupport()); }, []);
   const setPref = (k: keyof NotifPrefs, v: boolean) => { const n = { ...prefs, [k]: v }; setPrefs(n); extras.savePrefs(n); };
@@ -131,7 +131,7 @@ export default function ProfileView({ profile, email, demoMode, onSignOut, onOpe
         </div>
         <div className="mt-3 rounded-2xl bg-brand-mist border border-brand-line p-3 space-y-2">
           <p className="text-[11px] text-brand-muted leading-relaxed">
-            {perm === "granted" ? "Phone notifications are on. Reminders appear when you open the app." : perm === "denied" ? "Phone notifications are blocked in your browser settings. Reminders still show in the app bell." : perm === "unsupported" ? "This browser cannot show phone notifications. Reminders still show in the app bell. On iPhone, add Habibi to your Home Screen first." : "Turn on phone notifications to get these as alerts. On iPhone, add Habibi to your Home Screen first (Share, then Add to Home Screen)."}
+            {perm === "granted" ? "Phone notifications are on. Reminders appear when you open the app." : perm === "denied" ? "Phone notifications are blocked in your browser settings. Reminders still show in the app bell." : perm === "unsupported" ? "This browser cannot show phone notifications. Reminders still show in the app bell. On iPhone, add Finessa to your Home Screen first." : "Turn on phone notifications to get these as alerts. On iPhone, add Finessa to your Home Screen first (Share, then Add to Home Screen)."}
           </p>
           {perm !== "granted" && perm !== "unsupported" && perm !== "denied" && <button onClick={enable} className="btn-primary w-full rounded-full py-2.5 text-xs font-bold flex items-center justify-center gap-1.5"><BellRing className="h-4 w-4" />Turn on phone notifications</button>}
           {perm === "granted" && <button onClick={() => testNotification()} className="btn-ghost w-full rounded-full py-2.5 text-xs font-bold">Send a test notification</button>}
@@ -196,12 +196,12 @@ export default function ProfileView({ profile, email, demoMode, onSignOut, onOpe
         </div>
       )}
 
-      <p className="text-center text-[10px] text-brand-muted pb-4">Habibi Budget · AI guidance, not financial advice</p>
+      <p className="text-center text-[10px] text-brand-muted pb-4">Finessa · AI guidance, not financial advice</p>
 
       {confirmDelete && (
         <Sheet title="Delete everything?" onClose={() => { if (!deleting) setConfirmDelete(false); }}>
           <div className="space-y-3">
-            <p className="text-[13px] text-brand-muted leading-snug">Your Habibi account and everything saved with it (profile, goals, bills, budgets and chats) will be permanently deleted, and transactions stored on this device will be cleared. This cannot be undone.</p>
+            <p className="text-[13px] text-brand-muted leading-snug">Your Finessa account and everything saved with it (profile, goals, bills, budgets and chats) will be permanently deleted, and transactions stored on this device will be cleared. This cannot be undone.</p>
             {deleteError && <p className="text-[12px] font-semibold text-[#D00404]">{deleteError}</p>}
             <button onClick={doDelete} disabled={deleting} className="w-full rounded-full py-3.5 text-sm font-bold bg-[#D00404] text-white disabled:opacity-60">{deleting ? "Deleting…" : "Yes, delete everything"}</button>
             <button onClick={() => setConfirmDelete(false)} disabled={deleting} className="btn-ghost w-full rounded-full py-3 text-xs font-bold">Keep my account</button>

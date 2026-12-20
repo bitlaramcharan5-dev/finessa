@@ -161,7 +161,7 @@ export default function WealthWallView({ goals, bills, budgets, budgetsNext, tra
       <div className="flex items-center gap-2 pt-1">
         <h1 className="font-display text-[26px] font-bold tracking-tight flex-1">{tab === "goals" ? "Goals" : tab === "budget" ? "Smart Budget" : "Next month"}</h1>
         <button onClick={() => { setTab("goals"); setShowNew(true); }} aria-label="Add a goal" className="w-11 h-11 rounded-full btn-ghost flex items-center justify-center"><Plus className="h-5 w-5" strokeWidth={1.6} /></button>
-        <button onClick={onGoChat} aria-label="Ask Habibi" className="w-11 h-11 rounded-full btn-primary flex items-center justify-center"><Sparkles className="h-5 w-5" strokeWidth={1.6} /></button>
+        <button onClick={onGoChat} aria-label="Ask Finessa" className="w-11 h-11 rounded-full btn-primary flex items-center justify-center"><Sparkles className="h-5 w-5" strokeWidth={1.6} /></button>
       </div>
 
       {/* Tab switcher */}
@@ -262,7 +262,7 @@ export default function WealthWallView({ goals, bills, budgets, budgetsNext, tra
               <p className="font-display text-[30px] font-bold leading-tight mt-0.5">{aed(totNext)}</p>
               <p className="text-[12px] text-white/60 mt-0.5">{income > 0 ? `${Math.round(pctOf(totNext, income))}% of your ${aed(income)} monthly income` : "planned across categories"}</p>
             </div>
-            {budgetsNext.length === 0 && <EmptyState icon={<Target className="h-8 w-8" strokeWidth={1.5} />} title="Nothing planned yet" body="Start from this month's limits, or let Habibi suggest limits from your average spending." action={<div className="flex gap-2 justify-center flex-wrap">{budgets.length > 0 && <button onClick={copyToNext} className="btn-primary rounded-full px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"><Copy className="h-4 w-4" />Copy this month</button>}{transactions.length > 0 && <button onClick={suggestNext} className="btn-ghost rounded-full px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"><Wand2 className="h-4 w-4" />Suggest</button>}</div>} />}
+            {budgetsNext.length === 0 && <EmptyState icon={<Target className="h-8 w-8" strokeWidth={1.5} />} title="Nothing planned yet" body="Start from this month's limits, or let Finessa suggest limits from your average spending." action={<div className="flex gap-2 justify-center flex-wrap">{budgets.length > 0 && <button onClick={copyToNext} className="btn-primary rounded-full px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"><Copy className="h-4 w-4" />Copy this month</button>}{transactions.length > 0 && <button onClick={suggestNext} className="btn-ghost rounded-full px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"><Wand2 className="h-4 w-4" />Suggest</button>}</div>} />}
             {budgetsNext.map(b => <BudgetRow key={b.category} b={b} list={budgetsNext} onChange={onBudgetsNext} spent={Math.round(avg[b.category] || 0)} spentLabel="expected" />)}
           </div>
           <div className="card p-4 space-y-2.5">

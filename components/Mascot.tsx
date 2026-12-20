@@ -1,8 +1,8 @@
-// Habibi's AI buddy: a glossy blue blob inspired by the "Hush" Behance reference Ram liked.
+// Finessa's AI buddy: a glossy blue blob inspired by the "Hush" Behance reference Ram liked.
 // Pure SVG so it stays crisp at any size and needs no image assets.
 export default function Mascot({ size = 64, className = "" }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-label="Habibi AI buddy" role="img">
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-label="Finessa AI buddy" role="img">
       <defs>
         <radialGradient id="mb-body" cx="36%" cy="24%" r="85%">
           <stop offset="0%" stopColor="#9CC7FF" />

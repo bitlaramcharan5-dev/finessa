@@ -17,7 +17,7 @@ function buildSteps(a: Answers): Step[] {
   const p = personaInfo({ persona: a.persona as Persona, household_size: a.household_size });
   const first = (a.full_name || "").split(" ")[0];
   const steps: Step[] = [
-    { key: "welcome", kind: "welcome", title: "Welcome to Habibi Budget", sub: "Your money friend for life in the UAE. A few quick questions and your plan is ready." },
+    { key: "welcome", kind: "welcome", title: "Welcome to Finessa", sub: "Your money friend for life in the UAE. A few quick questions and your plan is ready." },
     { key: "full_name", kind: "text", title: "What should we call you?", sub: "Just a first name is perfect.", placeholder: "Your name" },
     { key: "gender", kind: "cards", title: `Nice to meet you${first ? ", " + first : ""}!`, sub: "How should we talk to you?", options: [{ value: "female", label: "Female", icon: "user" }, { value: "male", label: "Male", icon: "user" }, { value: "other", label: "Prefer not to say", icon: "users" }] },
     { key: "persona", kind: "cards", title: "What describes you best?", sub: "We shape your plan, tips and tone around this.", options: [
@@ -110,7 +110,7 @@ export default function OnboardingChat({ onComplete }: { onComplete: (profile: a
       <div key={`${step.key}-${i}`} className={`flex-1 flex flex-col justify-center ${dir === "fwd" ? "t-page-fwd" : "t-page-back"} py-6`}>
         {step.kind === "welcome" && (
           <div className="text-center space-y-5">
-            <div className="orb float w-28 h-28 rounded-full mx-auto flex items-center justify-center"><img src="/logo.png" alt="Habibi" className="w-16 h-16 rounded-2xl" /></div>
+            <div className="orb float w-28 h-28 rounded-full mx-auto flex items-center justify-center"><img src="/logo.png" alt="Finessa" className="w-16 h-16 rounded-2xl" /></div>
             <div className="t-stagger is-shown space-y-5">
               <h1 className="font-display text-[32px] leading-tight font-extrabold t-stagger-line">{step.title}</h1>
               <p className="text-sm text-brand-muted leading-relaxed px-4 t-stagger-line t-stagger-line--2">{step.sub}</p>

@@ -1,4 +1,4 @@
-// Merchant and keyword phrases from the Habibi UAE Spending Reference (PDF). Checked before the built-in rules.
+// Merchant and keyword phrases from the Finessa UAE Spending Reference (PDF). Checked before the built-in rules.
 // Phrases that belong to more than one category in the reference are left out. Generated, do not hand-edit.
 const REF: Record<string, string> = {
   "Apps & Cloud": "anthropic|chatgpt|claude|claude ai|cursor|elevenlabs|gamma|gemini advanced|github copilot|google ai premium|grok|midjourney|openai|perplexity|runway|suno|twitter blue|x premium",

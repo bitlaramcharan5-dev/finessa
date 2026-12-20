@@ -393,7 +393,7 @@ export default function ChatHubView({ userProfile, transactions, bills, learned,
         <div className="flex items-center gap-2.5">
           <button onClick={() => setShowHistory(true)} aria-label="Open chat history" className="lg:hidden w-9 h-9 rounded-full btn-ghost flex items-center justify-center -ml-1"><History className="h-4 w-4" /></button>
           <Mascot size={38} />
-          <div><p className="font-display font-extrabold text-sm leading-none">Habibi</p><p className="text-[10px] text-brand-muted mt-1">{roast ? "Roast mode" : "Your money buddy"}</p></div>
+          <div><p className="font-display font-extrabold text-sm leading-none">Finessa</p><p className="text-[10px] text-brand-muted mt-1">{roast ? "Roast mode" : "Your money buddy"}</p></div>
         </div>
         <button onClick={startNewChat} aria-label="New chat" className="lg:hidden w-9 h-9 rounded-full btn-ghost flex items-center justify-center"><SquarePen className="h-4 w-4" /></button>
       </div>
@@ -464,10 +464,10 @@ export default function ChatHubView({ userProfile, transactions, bills, learned,
                 <Thinking className="text-[12px] font-semibold" states={slow
                   ? ["Waking the server up", "Almost there", "Still with you"]
                   : roast
-                    ? ["Savage Habibi is loading the roast", "Sharpening the knives", "Reading your spending out loud"]
+                    ? ["Savage Finessa is loading the roast", "Sharpening the knives", "Reading your spending out loud"]
                     : forced !== "AUTO"
                       ? [`${AGENTS[forced].name} is thinking`, "Crunching your numbers", "Checking your budgets"]
-                      : ["Habibi is thinking", "Crunching your numbers", "Checking your budgets"]} />
+                      : ["Finessa is thinking", "Crunching your numbers", "Checking your budgets"]} />
               </div>
               {slow && <p className="text-[10px] text-brand-muted mt-1 ml-2">Waking the server up, this can take a few seconds</p>}
             </div>

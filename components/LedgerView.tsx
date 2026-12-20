@@ -59,7 +59,7 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
 
   const dbg = (m: string) => {
     const t = new Date().toTimeString().slice(0, 8);
-    try { console.log("[habibi picker]", m); } catch {}
+    try { console.log("[finessa picker]", m); } catch {}
     setLog(prev => [...prev.slice(-7), `${t} ${m}`]);
   };
   const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
@@ -78,7 +78,7 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
         setStale(true);
         dbg(`This page is old (${BUILD}), newest is ${d.build}`);
         let tried = false;
-        try { tried = sessionStorage.getItem("habibi_reloaded") === d.build; sessionStorage.setItem("habibi_reloaded", d.build); } catch {}
+        try { tried = sessionStorage.getItem("finessa_reloaded") === d.build; sessionStorage.setItem("finessa_reloaded", d.build); } catch {}
         if (!tried) hardReload();
       } else dbg("Server reachable, page is the newest version");
     }).catch(() => dbg("Could not reach the server yet (it may be waking up)"));
@@ -97,13 +97,13 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
   const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.href); dbg("Link copied. Paste it into Chrome."); } catch { dbg("Could not copy. Long-press the address and copy it."); } };
   const armPickerWatch = () => {
     dbg("Tapped the file button");
-    (window as any).__habibiGotFile = false;
+    (window as any).__finessaGotFile = false;
     const onFocus = () => {
       window.removeEventListener("focus", onFocus);
       dbg("Back from the picker");
       setTimeout(() => {
-        if (!(window as any).__habibiGotFile) dbg("No file reached the page after the picker closed");
-        if (!(window as any).__habibiGotFile) setError("No file came through from your phone's picker. If you did pick one, try the basic picker below, save the PDF to Downloads first, or open this page in Chrome instead of an in-app browser.");
+        if (!(window as any).__finessaGotFile) dbg("No file reached the page after the picker closed");
+        if (!(window as any).__finessaGotFile) setError("No file came through from your phone's picker. If you did pick one, try the basic picker below, save the PDF to Downloads first, or open this page in Chrome instead of an in-app browser.");
       }, 1800);
     };
     window.addEventListener("focus", onFocus);
@@ -112,8 +112,8 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputEl = e.target;
     const file = inputEl.files?.[0];
-    try { (window as any).__habibiChange = ((window as any).__habibiChange || 0) + 1; } catch {}
-    (window as any).__habibiGotFile = true;
+    try { (window as any).__finessaChange = ((window as any).__finessaChange || 0) + 1; } catch {}
+    (window as any).__finessaGotFile = true;
     dbg(`Picker returned ${inputEl.files?.length || 0} file(s)`);
     if (file) dbg(`${file.name} | ${file.type || "no type"} | ${file.size} bytes`);
     if (!file) { setError("The picker returned no file. Try the basic picker below."); return; }
@@ -467,7 +467,7 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
           </div>
         </>
       )}
-      {transactions.length === 0 && <EmptyState icon={<Palmtree className="h-8 w-8" strokeWidth={1.5} />} title="No transactions yet" body="Import a statement above, paste a bank SMS, or add one by hand. Habibi sorts everything for you." />}
+      {transactions.length === 0 && <EmptyState icon={<Palmtree className="h-8 w-8" strokeWidth={1.5} />} title="No transactions yet" body="Import a statement above, paste a bank SMS, or add one by hand. Finessa sorts everything for you." />}
 
       {showAdd && (
         <Sheet title={editIndex !== null ? "Edit transaction" : "Add a transaction"} onClose={() => { setShowAdd(false); setEditIndex(null); setMError(""); }}>
@@ -482,7 +482,7 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
             </div>
             <div>
               <CategorySelect value={mCategory || normalizeCategory(mMerchant, "")} onChange={setMCategory} className="w-full input-soft rounded-2xl px-4 py-3 text-sm" />
-              <p className="text-[10px] text-brand-muted mt-1 px-1">We guess from the merchant name. Change it any time and Habibi remembers.</p>
+              <p className="text-[10px] text-brand-muted mt-1 px-1">We guess from the merchant name. Change it any time and Finessa remembers.</p>
             </div>
             {mError && <p role="alert" className="text-xs font-semibold text-[#c0392b] px-1">{mError}</p>}
             <button onClick={saveManual} className="w-full btn-primary py-3.5 rounded-full text-sm font-bold">{editIndex !== null ? "Save changes" : "Add transaction"}</button>
@@ -492,7 +492,7 @@ export default function LedgerView({ onImportComplete, transactions, onAdd, onDe
 
       {pickIndex !== null && transactions[pickIndex] && (
         <Sheet title="Pick a category" onClose={() => setPickIndex(null)}>
-          <p className="text-xs text-brand-muted mb-3">{transactions[pickIndex].merchant}. Habibi will remember this for next time.</p>
+          <p className="text-xs text-brand-muted mb-3">{transactions[pickIndex].merchant}. Finessa will remember this for next time.</p>
           <div className="space-y-4">
             {GROUPS.map(g => (
               <div key={g}>
