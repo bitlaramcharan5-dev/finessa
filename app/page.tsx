@@ -116,6 +116,9 @@ export default function Home_() {
   const [lastImport, setLastImport] = useState<ImportSummary | null>(null);
   // Show the splash only on the first load. Android Chrome fires an auth event every time the tab comes back from the file picker; a splash then would unmount the Ledger and lose the picked file.
   const everLoaded = useRef(false);
+  // True while an import is being saved. A background refresh must not overwrite
+  // the rows the user just imported (they are shown before the save finishes).
+  const importInFlight = useRef(false);
   const lastUid = useRef<string | null>(null);
 
   const loadExtras = () => { setBills(extras.bills()); setGoals(extras.goals()); setBudgets(extras.budgets()); setBudgetsNext(extras.budgetsNext()); setLearned(loadLearned()); setInbox(extras.inbox()); };
@@ -165,10 +168,10 @@ export default function Home_() {
       setProfile(withExtra(prof));
       let encTxs: any[] | null = null;
       try { encTxs = await fetchTxs(); } catch { encTxs = undefined as any; }
-      if (encTxs) { setTransactions(encTxs); encryptExistingTxs(); }
+      if (encTxs) { if (!importInFlight.current) setTransactions(encTxs); encryptExistingTxs(); }
       else if (encTxs === null) {
         const { data: txs } = await supabase.from("transactions").select("*").eq("user_id", user.id).order("date", { ascending: false });
-        if (txs) setTransactions(txs);
+        if (txs && !importInFlight.current) setTransactions(txs);
       }
     }
     setLoading(false);
@@ -225,26 +228,30 @@ export default function Home_() {
       spend: fresh.reduce((s, t) => s + spendOf(t), 0), income: fresh.filter(isIncome).reduce((s, t) => s + t.amount, 0),
       review: fresh.filter(t => t.category === "Uncategorized").length
     };
-    if (demoMode) { const merged = [...fresh, ...transactions]; demoStore.saveTransactions(merged); setTransactions(merged); }
-    else if (userId && fresh.length) {
-      // client_id makes saving idempotent: a retry of this same batch can never duplicate rows.
-      const keyed = fresh.map(t => ({ ...t, client_id: newClientId() }));
-      try {
-        const inserted = await insertTxs(keyed);
-        if (inserted) setTransactions(prev => [...inserted, ...prev]);
-        else {
-          const rows = keyed.map(({ client_id, ...t }) => ({ ...t, user_id: userId }));
-          supabase.from("transactions").insert(rows).then(() => {});
-          setTransactions(prev => [...rows, ...prev]);
-        }
-      } catch (e: any) {
-        setTransactions(prev => [...keyed, ...prev]);
-        toast(e?.message || "Could not save securely. The import is on this device but not saved to your account yet.");
-      }
-    } else setTransactions(prev => [...fresh, ...prev]);
+    if (!fresh.length) { setLastImport(summary); toast("Nothing new in that statement"); return summary; }
+    // Show the rows and the summary as soon as the sorter answers, then save.
+    // Saving can take a while on a cold server; the screen must never sit empty
+    // while it happens (that looked exactly like the import had reset itself).
+    // client_id makes saving idempotent: a retry of this same batch can never duplicate rows.
+    const keyed = fresh.map(t => ({ ...t, client_id: newClientId() }));
+    const batchIds = new Set(keyed.map(k => k.client_id));
+    setTransactions(prev => [...keyed, ...prev]);
     setLastImport(summary);
-    if (summary.added > 0) toast(`Imported ${summary.added} transaction${summary.added === 1 ? "" : "s"}`);
-    else toast("Nothing new in that statement");
+    toast(`Imported ${summary.added} transaction${summary.added === 1 ? "" : "s"}`);
+    if (demoMode) { demoStore.saveTransactions([...keyed, ...transactions]); return summary; }
+    if (!userId) return summary;
+    importInFlight.current = true;
+    try {
+      const inserted = await insertTxs(keyed);
+      if (inserted) setTransactions(prev => [...inserted, ...prev.filter(p => !batchIds.has(p.client_id))]);
+      else {
+        const rows = keyed.map(({ client_id, ...t }) => ({ ...t, user_id: userId }));
+        supabase.from("transactions").insert(rows).then(() => {});
+        setTransactions(prev => [...rows, ...prev.filter(p => !batchIds.has(p.client_id))]);
+      }
+    } catch (e: any) {
+      toast(e?.message || "Could not save securely. The import is on this device but not saved to your account yet.");
+    } finally { importInFlight.current = false; }
     return summary;
   };
 
