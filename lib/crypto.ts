@@ -16,8 +16,16 @@ export function encryptionReady(): boolean {
   return (process.env.DATA_ENCRYPTION_KEY || "").length >= 16;
 }
 
+// scrypt is deliberately slow (~40ms), and this runs once per encrypted value.
+// Derive it once per process and reuse it, the same way the v2 keypair is cached
+// below. Without this, loading a ledger spends tens of seconds deriving the same key.
+let cachedKey: { src: string; k: Buffer } | null = null;
 function key(): Buffer {
-  return scryptSync(process.env.DATA_ENCRYPTION_KEY!, "habibi-data-v1", 32);
+  const src = process.env.DATA_ENCRYPTION_KEY!;
+  if (cachedKey && cachedKey.src === src) return cachedKey.k;
+  const k = scryptSync(src, "habibi-data-v1", 32);
+  cachedKey = { src, k };
+  return k;
 }
 
 export function encryptString(plain: string): string {
