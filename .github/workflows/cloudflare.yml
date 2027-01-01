@@ -25,8 +25,9 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          RENDER_GIT_COMMIT: ${{ github.sha }}
       - name: Deploy
-        run: npx wrangler deploy
+        run: npx wrangler deploy --var RENDER_GIT_COMMIT:${{ github.sha }}
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
@@ -36,6 +37,13 @@ jobs:
           printf '%s' "$SUPABASE_SERVICE_ROLE_KEY" | npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
           printf '%s' "$DATA_ENCRYPTION_KEY" | npx wrangler secret put DATA_ENCRYPTION_KEY
           printf '%s' "$GROQ_API_KEY" | npx wrangler secret put GROQ_API_KEY
+          # Workers has no scrypt, so derive the same 32-byte AES key here (Node has it)
+          # and ship it as DATA_KEY_V1_HEX. Identical key material, never printed.
+          node -e "process.stdout.write(require('crypto').scryptSync(process.env.DATA_ENCRYPTION_KEY,'habibi-data-v1',32).toString('hex'))" > "$RUNNER_TEMP/data_key_v1.hex"
+          npx wrangler secret put DATA_KEY_V1_HEX < "$RUNNER_TEMP/data_key_v1.hex"
+          # Extra free Groq keys (key rotation) only when the repo has them.
+          [ -n "$GROQ_API_KEY_2" ] && printf '%s' "$GROQ_API_KEY_2" | npx wrangler secret put GROQ_API_KEY_2 || true
+          [ -n "$GROQ_API_KEY_3" ] && printf '%s' "$GROQ_API_KEY_3" | npx wrangler secret put GROQ_API_KEY_3 || true
         env:
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
@@ -43,3 +51,5 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DATA_ENCRYPTION_KEY: ${{ secrets.DATA_ENCRYPTION_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}

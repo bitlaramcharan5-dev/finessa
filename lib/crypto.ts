@@ -1,6 +1,6 @@
 // Server-side encryption for user data at rest.
 //
-// New writes: AES-256-GCM with a scrypt-derived key, "v1:" + base64(iv|tag|ct).
+// New writes: AES-256-GCM with a 32-byte key, "v1:" + base64(iv|tag|ct).
 // Reads: still open "v2:" values (a short-lived post-quantum hybrid, ML-KEM-768 +
 // X25519 + AES-256-GCM) that were written on 6 Dec 2026, and re-seal them as v1
 // (smaller) on the next read or write. Values with no prefix are plaintext and
@@ -21,6 +21,13 @@ export function encryptionReady(): boolean {
 // below. Without this, loading a ledger spends tens of seconds deriving the same key.
 let cachedKey: { src: string; k: Buffer } | null = null;
 function key(): Buffer {
+  // Cloudflare's Workers runtime has no scrypt. The deploy workflow derives the
+  // same 32 bytes with Node at build time and ships them as DATA_KEY_V1_HEX, so
+  // the key material and the AES-256-GCM envelope are unchanged; only the
+  // derivation moves off the request path. Node hosts (Render) keep deriving it
+  // from DATA_ENCRYPTION_KEY and caching it per process.
+  const hex = (process.env.DATA_KEY_V1_HEX || "").trim();
+  if (/^[0-9a-fA-F]{64}$/.test(hex)) return Buffer.from(hex, "hex");
   const src = process.env.DATA_ENCRYPTION_KEY!;
   if (cachedKey && cachedKey.src === src) return cachedKey.k;
   const k = scryptSync(src, "habibi-data-v1", 32);
