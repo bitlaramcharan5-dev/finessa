@@ -2,6 +2,8 @@ name: cloudflare-build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [cloudflare]
 
 jobs:
   build-and-deploy:
