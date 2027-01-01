@@ -274,9 +274,17 @@ export async function POST(req: NextRequest) {
       if (top) return NextResponse.json({ reply: `${hello}Your biggest category in ${monthLabel(f.month)} is ${top.category} at ${aed(top.total)}${cats[1] ? `, then ${cats[1].category} at ${aed(cats[1].total)}` : ""}.${mer ? ` Your top merchant is ${mer.merchant} at ${aed(mer.total)}.` : ""}`, agent: "ANALYST", chips: chipsFor("spend", { hasRent: r.hasRent, hasData: true }) });
     }
     if (/where did (my )?money go|how much (did i|have i) spen[dt]|what did i spend/.test(m)) {
-      if (!f.hasData) return NextResponse.json({ reply: `${hello}I have no transactions yet. Upload a statement or paste a bank SMS in Ledger and I will break it down.`, agent: "ANALYST", chips: ["How do I add a statement?"] });
-      const top = f.categories.filter(c => !/^Rent/.test(c.category)).slice(0, 3).map(c => `${c.category} ${aed(c.total)}`).join(", ");
-      const reply = `${hello}You spent ${aed(f.spentTotal)} in ${monthLabel(f.month)}, ${aed(f.mustHaveSpend)} on must-haves like transport, health and bills, and ${aed(f.flexibleSpend)} on flexible wants. Biggest categories: ${top || "none yet"}.`;
+      // Nothing logged this calendar month yet (a statement imported on the 1st,
+      // or a fresh month): answer from the latest month that does have rows, and
+      // say which month the numbers are, instead of claiming there is no data
+      // while the ledger is showing it. This month's money maths is untouched.
+      const latestKey = txs.reduce((mx, t) => { const k = String(t.date || "").slice(0, 7); return k && k > mx ? k : mx; }, "");
+      const g = !f.hasData && latestKey && latestKey !== f.month ? monthFacts(profile, txs, bills, `${latestKey}-01`) : null;
+      if (!f.hasData && !g) return NextResponse.json({ reply: `${hello}I have no transactions yet. Upload a statement or paste a bank SMS in Ledger and I will break it down.`, agent: "ANALYST", chips: ["How do I add a statement?"] });
+      const src = g || f;
+      const top = src.categories.filter(c => !/^Rent/.test(c.category)).slice(0, 3).map(c => `${c.category} ${aed(c.total)}`).join(", ");
+      const lead = g ? `${hello}Nothing is logged yet for ${monthLabel(f.month)}, so here is your latest month, ${monthLabel(g.month)}: ` : `${hello}`;
+      const reply = `${lead}You spent ${aed(src.spentTotal)} in ${monthLabel(src.month)}, ${aed(src.mustHaveSpend)} on must-haves like transport, health and bills, and ${aed(src.flexibleSpend)} on flexible wants. Biggest categories: ${top || "none yet"}.`;
       return NextResponse.json({ reply, agent: "ANALYST", chips: chipsFor("spend", { hasRent: r.hasRent, hasData: true }) });
     }
 
