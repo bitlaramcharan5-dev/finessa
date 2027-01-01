@@ -463,6 +463,20 @@ export function factsBlock(p: Profile, txs: Tx[], bills: Bill[], today = todayIS
     L.push(`Must-have spending (needs: medical, transport and rides, fuel, car, bills, fines and penalties, government and bank fees, groceries, school, loans): ${aed(f.mustHaveSpend)}. Flexible spending (wants: cafes, dining, delivery, shopping, streaming, entertainment, travel): ${aed(f.flexibleSpend)}.`);
     L.push("Spending by category: " + (f.categories.map(c => `${c.category} ${aed(c.total)} [${isMustHave(c.category) ? "must-have" : "flexible"}]${!isMustHave(c.category) && c.over !== undefined && c.over >= 0.2 ? ` (${Math.round(c.over * 100)}% over plan)` : ""}`).join("; ") || "none") + ".");
     L.push("Top merchants: " + f.topMerchants.map(m => `${m.merchant} ${aed(m.total)}`).join("; ") + ".");
+  } else if (txs.length) {
+    // Nothing in the current calendar month, but the account does have history:
+    // a statement imported on the 1st, or a month with no spending logged yet.
+    // Show the latest month that has data, clearly labelled, so the chat is never
+    // blind to rows the dashboard is already showing. This never changes this
+    // month's left-to-spend, which stays profile-based.
+    const latest = txs.reduce((m, t) => { const k = monthKey(t.date); return k && k > m ? k : m; }, "");
+    const g = latest && latest !== f.month ? monthFacts(p, txs, bills, `${latest}-01`) : null;
+    if (g && g.hasData) {
+      L.push(`Nothing logged yet this month (${monthLabel(f.month)}). Latest month with data: ${monthLabel(g.month)} - spent ${aed(g.spentTotal)} in total, of which ${aed(g.variableSpend)} is everyday spending; money in ${aed(g.statementIncome)}.`);
+      L.push(`Spending by category in ${monthLabel(g.month)}: ` + (g.categories.map(c => `${c.category} ${aed(c.total)}`).join("; ") || "none") + ".");
+      L.push(`Top merchants in ${monthLabel(g.month)}: ` + (g.topMerchants.map(m => `${m.merchant} ${aed(m.total)}`).join("; ") || "none") + ".");
+      L.push(`When the user asks about "this month", say plainly that nothing is logged yet for ${monthLabel(f.month)} and give the ${monthLabel(g.month)} figures as the latest available. Never say there are no transactions at all when the figures above exist.`);
+    } else L.push(`No transactions logged yet this month (${monthLabel(f.month)}).`);
   } else L.push("No transactions logged yet. If asked about spending, say so and suggest uploading a statement or adding one.");
   return L.join("\n");
 }
